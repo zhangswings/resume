@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>张庆｜高级 B 端产品经理 · 连锁餐饮数字化</title>
+<meta name="description" content="张庆，高级 B 端产品经理。把连锁餐饮的复杂业务做成能配置、能规模化复制的系统：自研 POS 覆盖 1 万+ 门店，加盟商全生命周期系统支撑 8,000+ 加盟商与 99% 线上签约。">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="张庆｜高级 B 端产品经理 · 连锁餐饮数字化">
+<meta property="og:description" content="自研 POS 覆盖 1 万+ 门店；加盟商全生命周期系统支撑 8,000+ 加盟商、99% 线上签约；单店收银硬件成本 6,888→1,999 元。">
+<meta property="og:locale" content="zh_CN">
+<style>
+  :root{
+    --ink:#111418; --sub:#5b6472; --mute:#8a93a0;
+    --line:#e4e7ec; --line-soft:#eef0f4;
+    --accent:#1f3f8f; --accent-ink:#18336f;
+    --tint:#f6f7fb;
+    --max:1120px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"PingFang SC","Hiragino Sans GB",-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:16px; line-height:1.8; color:var(--ink); background:#fff;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+
+  /* ---------- 顶栏 ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    background:rgba(255,255,255,.86);
+    -webkit-backdrop-filter:saturate(180%) blur(14px);
+    backdrop-filter:saturate(180%) blur(14px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .topbar .inner{display:flex;align-items:center;justify-content:space-between;height:56px;max-width:var(--max);margin:0 auto;padding:0 32px}
+  .topbar .who{font-size:14px;letter-spacing:.06em;font-weight:600}
+  .topbar .who span{color:var(--mute);font-weight:400;margin-left:10px;letter-spacing:0}
+  .topbar a.dl{font-size:13px;color:var(--accent);border:1px solid #ccd4e6;border-radius:99px;padding:6px 14px;transition:.2s}
+  .topbar a.dl:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+  /* ---------- 布局 ---------- */
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 188px;gap:80px;align-items:start}
+  @media (max-width:1080px){ .layout{grid-template-columns:1fr;gap:0} }
+
+  /* ---------- Hero ---------- */
+  header.hero{padding:88px 0 48px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:12.5px;letter-spacing:.16em;color:var(--mute);margin-bottom:22px}
+  h1{font-size:clamp(34px,5vw,46px);line-height:1.12;letter-spacing:-.02em;font-weight:600;text-wrap:balance}
+  .tagline{font-size:clamp(19px,2.4vw,23px);line-height:1.55;letter-spacing:-.01em;margin-top:18px;max-width:30em;color:#1b1f24;text-wrap:balance}
+  .tagline b{font-weight:600;color:var(--accent-ink)}
+  .lede{font-size:15px;color:var(--sub);margin-top:16px;max-width:38em}
+
+  .metrics{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 52px;margin-top:36px}
+  .metric b{display:block;font-size:24px;line-height:1.2;letter-spacing:-.01em;color:var(--accent-ink);font-weight:600;font-variant-numeric:tabular-nums}
+  .metric span{display:block;font-size:12.5px;color:var(--sub);margin-top:5px;letter-spacing:.02em}
+
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+  .btn{display:inline-flex;align-items:center;gap:7px;font-size:14px;padding:11px 20px;border-radius:8px;border:1px solid var(--line);transition:.2s;background:#fff}
+  .btn:hover{border-color:#b9c4da;background:var(--tint)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{background:var(--accent-ink);border-color:var(--accent-ink)}
+  .btn svg{width:14px;height:14px;flex:none}
+
+  /* ---------- Section ---------- */
+  section{padding:64px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:36px}
+  .sec-num{font-size:12px;letter-spacing:.14em;color:var(--mute);font-variant-numeric:tabular-nums}
+  .sec-head h2{font-size:22px;letter-spacing:-.01em;font-weight:600}
+  .sec-head .note{font-size:13px;color:var(--sub);margin-left:auto}
+
+  /* ---------- 能力地图 ---------- */
+  .map{width:auto;border-collapse:collapse;font-size:14.5px}
+  .map th{font-size:12px;font-weight:400;color:var(--mute);text-align:center;letter-spacing:.06em;padding-bottom:10px}
+  .map th.h{text-align:left;padding-left:0}
+  .map td{border-top:1px solid var(--line-soft);padding:13px 0;vertical-align:middle}
+  .map td.dom{font-weight:500;white-space:nowrap;padding-right:16px;width:300px}
+  .map td.dom em{display:block;font-style:normal;font-size:12.5px;color:var(--sub);font-weight:400;line-height:1.5}
+  .map td.d{text-align:center;width:88px}
+  .dot{display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid #c3ccdd;vertical-align:middle}
+  .dot.on{background:var(--accent);border-color:var(--accent)}
+  .dot.half{background:#fff;border-color:var(--accent)}
+  .legend{display:flex;gap:22px;margin-top:18px;font-size:12.5px;color:var(--sub)}
+  .legend i{display:inline-flex;align-items:center;gap:7px;font-style:normal}
+
+  /* ---------- 案例 ---------- */
+  .case{border-top:1px solid var(--line);padding:34px 0}
+  .case:first-of-type{border-top:none;padding-top:0}
+  .case-h{display:flex;align-items:baseline;gap:14px}
+  .case-no{font-size:12px;color:var(--mute);letter-spacing:.1em;font-variant-numeric:tabular-nums;padding-top:5px}
+  .case-h h3{font-size:19px;font-weight:600;letter-spacing:-.01em}
+  .case-h .role{margin-left:auto;font-size:12.5px;color:var(--sub);white-space:nowrap}
+  .case p.sum{margin-top:10px;font-size:15px;color:#2b3138;max-width:40em}
+  .case .kpis{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .kpi{font-size:12.5px;color:var(--accent-ink);background:#eef2fb;border-radius:99px;padding:4px 12px;font-variant-numeric:tabular-nums}
+  details{margin-top:16px}
+  details summary{cursor:pointer;font-size:13.5px;color:var(--accent);list-style:none;display:inline-flex;align-items:center;gap:6px;user-select:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"＋";font-size:12px;transition:.2s}
+  details[open] summary::after{content:"－"}
+  .story{margin-top:20px;display:grid;gap:18px;max-width:42em}
+  .story h4{font-size:12px;letter-spacing:.12em;color:var(--mute);margin-bottom:6px;font-weight:400}
+  .story p{font-size:14.5px;color:#2b3138}
+  .story ol{margin:0;padding-left:20px;font-size:14.5px;color:#2b3138;display:grid;gap:6px}
+  .story ol li{padding-left:2px}
+  .story ol li::marker{color:var(--mute);font-size:12px}
+
+  /* ---------- 判断 ---------- */
+  .notes{display:grid;gap:32px}
+  .note-item{display:grid;grid-template-columns:34px 1fr;gap:16px}
+  .note-item .n{font-size:12px;color:var(--accent);letter-spacing:.1em;padding-top:6px;font-variant-numeric:tabular-nums}
+  .note-item h3{font-size:17px;font-weight:600;line-height:1.5;margin-bottom:8px}
+  .note-item p{font-size:14.5px;color:var(--sub);max-width:40em}
+
+  /* ---------- 履历 ---------- */
+  .track{width:100%;border-collapse:collapse;font-size:14px}
+  .track td{border-top:1px solid var(--line-soft);padding:14px 0;vertical-align:top}
+  .track tr:first-child td{border-top:none}
+  .track td.when{width:132px;color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums;font-size:13px;padding-top:16px}
+  .track td.co{width:150px;font-weight:500}
+  .track td.co span{display:block;font-size:12.5px;color:var(--mute);font-weight:400}
+  .track td.role{color:#2b3138}
+
+  /* ---------- 联系 ---------- */
+  footer{padding:72px 0 96px}
+  .contact-h{font-size:clamp(24px,3.6vw,32px);letter-spacing:-.02em;font-weight:600;line-height:1.4;max-width:26em}
+  .contact-h span{display:block;margin-top:16px;font-size:15px;font-weight:500;letter-spacing:.02em;color:var(--accent)}
+  .contact-rows{margin-top:32px;display:grid;gap:2px;max-width:520px}
+  .crow{display:grid;grid-template-columns:96px 1fr auto;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line-soft);font-size:14.5px}
+  .crow:first-child{border-top:none}
+  .crow .k{color:var(--sub);font-size:13px;letter-spacing:.04em}
+  .crow a.v{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .crow a.v:hover{color:var(--accent)}
+  .crow .vgroup{display:flex;gap:20px;align-items:baseline;flex-wrap:wrap}
+  .copy{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:3px 10px;cursor:pointer;background:#fff;transition:.2s}
+  .copy:hover{color:var(--accent);border-color:#c3ccdd}
+  .colophon{margin-top:56px;font-size:12.5px;color:var(--mute);border-top:1px solid var(--line-soft);padding-top:18px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  /* ---------- 右侧目录 ---------- */
+  .rail{position:sticky;top:96px;font-size:13px}
+  .rail .t{font-size:11.5px;letter-spacing:.14em;color:var(--mute);margin-bottom:14px}
+  .rail a{display:block;color:var(--sub);padding:5px 0 5px 12px;border-left:1px solid var(--line);transition:.2s}
+  .rail a:hover{color:var(--ink)}
+  .rail a.active{color:var(--accent);border-left-color:var(--accent);font-weight:500}
+  @media (max-width:1080px){ .rail{display:none} header.hero{padding-top:64px} }
+
+  /* ---------- 动效与无障碍 ---------- */
+  @media (prefers-reduced-motion: no-preference){
+    header.hero, section{animation:fadeUp .65s cubic-bezier(.16,1,.3,1) both}
+    section{animation-delay:.06s}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  }
+  @media (prefers-reduced-transparency: reduce){
+    .topbar{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+  }
+  @media (prefers-contrast: more){
+    :root{--line:#c9ced8;--line-soft:#dde1e8;--sub:#3d444d}
+  }
+  @media (prefers-color-scheme: dark){
+    body{background:#fff}
+  }
+
+  /* ---------- 移动端 H5 ---------- */
+  .mnav{display:none}
+  /* 移动/平板章节导航 */
+  @media (max-width:1080px){
+    .mnav{
+      display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;
+      -webkit-overflow-scrolling:touch;
+      position:sticky;top:56px;z-index:19;
+      padding:9px 24px;border-bottom:1px solid var(--line-soft);
+      background:rgba(255,255,255,.94);
+      -webkit-backdrop-filter:saturate(180%) blur(12px);
+      backdrop-filter:saturate(180%) blur(12px);
+    }
+    .mnav::-webkit-scrollbar{display:none}
+    .mnav a{flex:none;font-size:12.5px;line-height:1;color:var(--sub);padding:8px 12px;border:1px solid var(--line);border-radius:99px;background:#fff;transition:.15s}
+    .mnav a.active{color:var(--accent);border-color:#c6d3ea;background:#eef2fb;font-weight:500}
+  }
+  @media (max-width:760px){ .mnav{top:52px;padding:9px 20px} }
+
+
+  @media (max-width:760px){
+    body{-webkit-tap-highlight-color:transparent}
+    .wrap{padding:0 20px}
+    .topbar .inner{padding:0 20px;height:52px}
+    .topbar .who span{display:none}
+    .topbar a.dl{font-size:12.5px;padding:6px 13px}
+
+
+    header.hero{padding:40px 0 32px}
+    .eyebrow{font-size:11.5px;letter-spacing:.12em;margin-bottom:14px}
+    .metrics{gap:18px 26px;margin-top:26px}
+    .metric b{font-size:21px}
+    .metric span{font-size:12px}
+    .cta{margin-top:26px;gap:10px}
+    .btn{font-size:14px;padding:12px 16px;min-height:44px;justify-content:center}
+    .btn:active{transform:translateY(1px);background:var(--tint)}
+    .btn.primary:active{background:var(--accent-ink)}
+
+    section{padding:44px 0}
+    .sec-head{margin-bottom:24px;flex-wrap:wrap;gap:8px 12px}
+    .sec-head h2{font-size:20px}
+    .sec-head .note{margin-left:0;width:100%;font-size:12px}
+
+    .map{width:100%}
+    .map th{font-size:10.5px;letter-spacing:0;padding-bottom:8px}
+    .map td{padding:13px 0}
+    .map td.dom{width:auto;white-space:normal;padding-right:4px;font-size:14px}
+    .map td.dom em{font-size:11.5px;line-height:1.45;margin-top:2px;text-wrap:pretty}
+    .map td.d{width:29px}
+    .dot{width:10px;height:10px;border-width:1.2px}
+    .legend{flex-direction:column;gap:7px;font-size:12px}
+
+    .case{padding:26px 0}
+    .case-h{flex-wrap:wrap;gap:4px 10px}
+    .case-h h3{font-size:17px;line-height:1.5;text-wrap:balance}
+    .case-h .role{margin-left:0;width:100%;font-size:11.5px;letter-spacing:.02em}
+    .case p.sum{font-size:14.5px;line-height:1.72;margin-top:8px}
+    .kpis{gap:6px;margin-top:12px}
+    .kpi{font-size:11.5px;padding:4px 10px}
+    details{margin-top:12px}
+    details summary{font-size:14px;padding:10px 0;min-height:42px;width:100%;justify-content:space-between}
+    .story{margin-top:12px;gap:16px;max-width:none}
+    .story h4{font-size:11px;margin-bottom:4px}
+    .story p,.story ol{font-size:14px;line-height:1.72}
+
+    .note-item{grid-template-columns:24px 1fr;gap:10px}
+    .note-item .n{font-size:11px}
+    .note-item h3{font-size:15.5px;line-height:1.55}
+    .note-item p{font-size:14px;line-height:1.72}
+
+    .track,.track tbody,.track tr,.track td{display:block;width:auto}
+    .track{font-size:13.5px}
+    .track tr{padding:15px 0;border-top:1px solid var(--line-soft)}
+    .track tr:first-child{border-top:none;padding-top:0}
+    .track td{border:none;padding:0}
+    .track td.when{font-size:11.5px;color:var(--mute);letter-spacing:.04em;padding-bottom:3px}
+    .track td.co{font-size:15px;font-weight:500;line-height:1.5}
+    .track td.co span{display:inline-block;margin-left:7px;font-size:11.5px;color:var(--mute);font-weight:400;white-space:nowrap}
+    .track td.role{padding-top:5px;color:#2b3138;font-size:13.5px;line-height:1.7}
+
+    .contact-h{font-size:23px;line-height:1.45}
+    .contact-h span{font-size:13.5px;margin-top:12px}
+    .crow{grid-template-columns:52px 1fr auto;gap:8px;font-size:13.5px;padding:13px 0}
+    .crow .k{font-size:12px}
+    .copy{font-size:12px;padding:7px 12px;min-height:32px}
+    .colophon{flex-direction:column;gap:6px;font-size:11.5px;padding-bottom:env(safe-area-inset-bottom)}
+  }
+
+  @media (max-width:430px){
+    h1{font-size:30px}
+    .tagline{font-size:17.5px;line-height:1.55;text-wrap:balance}
+    .lede{font-size:14px;line-height:1.72}
+    .metrics{display:grid;grid-template-columns:1fr 1fr;gap:16px 10px}
+    .metric b{font-size:19px}
+    .cta{flex-direction:column}
+    .btn{width:100%}
+    .sec-head h2{font-size:19px}
+    .case-h h3{font-size:16.5px}
+    footer{padding:52px 0 calc(64px + env(safe-area-inset-bottom))}
+  }
+
+  /* ---------- 打印 ---------- */
+  @page{size:A4;margin:14mm 15mm}
+  @media print{
+    .topbar,.rail,.cta,.copy{display:none!important}
+    body{font-size:11pt}
+    section{padding:22px 0;break-inside:avoid}
+    .layout{grid-template-columns:1fr;gap:0}
+    details{display:block}
+    details summary{display:none}
+    .story{display:grid!important}
+    header.hero{padding:0 0 18px}
+    a[href]::after{content:""}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="inner">
+    <div class="who">张庆<span>高级 B 端产品经理 · 上海</span></div>
+    <a class="dl" href="./张庆_高级B端产品经理_完整版_3页.pdf" download>下载 PDF 简历 ↓</a>
+  </div>
+</div>
+
+<nav class="mnav" aria-label="章节导航">
+  <a href="#map">能力地图</a>
+  <a href="#cases">三个案例</a>
+  <a href="#notes">三个判断</a>
+  <a href="#track">履历</a>
+  <a href="#contact">联系</a>
+</nav>
+
+<div class="wrap">
+  <div class="layout">
+
+    <main>
+
+      <header class="hero">
+        <div class="eyebrow">B 端产品 · 连锁餐饮数字化 · 2016 年起</div>
+        <h1>张庆</h1>
+        <p class="tagline">把连锁餐饮的复杂业务，做成<b>能配置、能规模化复制</b>的系统。</p>
+        <p class="lede">10 年软件与数字化经验，5 年 B 端产品。做过收银、选址、加盟、会员、结算、运营六套系统，也自己写过代码 —— 从需求到上线，能一个人走完整条链路。</p>
+
+        <div class="metrics">
+          <div class="metric"><b>1 万+</b><span>门店覆盖</span></div>
+          <div class="metric"><b>8,000+</b><span>加盟商</span></div>
+          <div class="metric"><b>99%</b><span>合同线上签约</span></div>
+          <div class="metric"><b>6,888→1,999</b><span>单店收银硬件成本（元）</span></div>
+        </div>
+
+        <div class="cta">
+          <a class="btn primary" href="./张庆_高级B端产品经理_完整版_3页.pdf" download>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2v9M4.5 7.5L8 11l3.5-3.5M2.5 13.5h11"/></svg>
+            下载 PDF 简历
+          </a>
+          <a class="btn" href="mailto:zhangqing771@gmail.com">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="M2.5 4.5L8 9l5.5-4.5"/></svg>
+            zhangqing771@gmail.com
+          </a>
+        </div>
+      </header>
+
+      <section id="map">
+        <div class="sec-head">
+          <span class="sec-num">01</span>
+          <h2>能力地图</h2>
+          <span class="note">六套系统的介入深度</span>
+        </div>
+        <table class="map">
+          <thead>
+            <tr><th class="h">业务系统</th><th>规划</th><th>设计</th><th>落地</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="dom">门店收银 POS<em>商品、套餐、订单、支付、库存、打印、交班</em></td>
+              <td class="d"><i class="dot on"></i></td><td class="d"><i class="dot on"></i></td><td class="d"><i class="dot on"></i></td>
+            </tr>
+            <tr>
+              <td class="dom">选址与开店<em>好店模型、四大评估模块、投资测算、配置中心</em></td>
+              <td class="d"><i class="dot on"></i></td><td class="d"><i class="dot on"></i></td><td class="d"><i class="dot on"></i></td>
+            </tr>
+            <tr>
+              <td class="dom">加盟商全生命周期<em>录单、电子合同、筹备、验收、续签、解约退款</em></td>
+              <td class="d"><i class="dot on"></i></td><td class="d"><i class="dot on"></i></td><td class="d"><i class="dot on"></i></td>
+            </tr>
+            <tr>
+              <td class="dom">会员与营销<em>券体系、券包、活动配置、活动数据看板</em></td>
+              <td class="d"><i class="dot on"></i></td><td class="d"><i class="dot on"></i></td><td class="d"><i class="dot on"></i></td>
+            </tr>
+            <tr>
+              <td class="dom">资金与结算<em>储值、统一收单、资金权属、日终分账、抽点</em></td>
+              <td class="d"><i class="dot on"></i></td><td class="d"><i class="dot on"></i></td><td class="d"><i class="dot half"></i></td>
+            </tr>
+            <tr>
+              <td class="dom">数据与运营<em>经营看板、巡检闭环、AI 录音质检</em></td>
+              <td class="d"><i class="dot half"></i></td><td class="d"><i class="dot half"></i></td><td class="d"><i class="dot on"></i></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="legend">
+          <i><span class="dot on"></span>主责：定方向、出方案、跟到上线</i>
+          <i><span class="dot half"></span>参与：承担其中部分模块</i>
+        </div>
+      </section>
+
+      <section id="cases">
+        <div class="sec-head">
+          <span class="sec-num">02</span>
+          <h2>三个案例</h2>
+          <span class="note">选规模、复杂度、前沿性各一个</span>
+        </div>
+
+        <article class="case">
+          <div class="case-h">
+            <span class="case-no">01</span>
+            <h3>自研 POS：三个月铺十家直营店，最后铺到一万家</h3>
+            <span class="role">产品规划与需求设计</span>
+          </div>
+          <p class="sum">炸串这个品类点餐动线特殊 —— 现点现炸、按串计价、套餐和加购混在一起。买来的收银系统改不动，只能自己做。</p>
+          <div class="kpis">
+            <span class="kpi">3 个月首版上线</span>
+            <span class="kpi">10 家直营店全量</span>
+            <span class="kpi">累计 1 万+ 门店</span>
+            <span class="kpi">硬件 6,888→1,999 元/套</span>
+          </div>
+          <details>
+            <summary>展开全文</summary>
+            <div class="story">
+              <div>
+                <h4>背景与约束</h4>
+                <p>门店当时用第三方收银，行业动线匹配度差，改一个字段都要等排期。约束也很硬：三个月必须让十家直营店用起来，期间不能停业。</p>
+              </div>
+              <div>
+                <h4>关键决策</h4>
+                <ol>
+                  <li>先啃点餐动线，不做营销模块 —— 首版只保证"点得下、收得对、打得出"，营销后置。</li>
+                  <li>套餐做成可选 / 多选 / 加购三种积木，而不是给每个品牌单独做一套菜单逻辑。</li>
+                  <li>硬件同时适配多个收银机与打印机品牌，用竞争把单套成本压到 1,999 元，避免被单一供应商锁死。</li>
+                  <li>离线先落本地、联网补传 —— 餐饮断网是常态，不是异常。</li>
+                </ol>
+              </div>
+              <div>
+                <h4>结果</h4>
+                <p>三个月完成首版并铺满十家直营店，随后推广至加盟体系，累计覆盖 1 万多家门店；单店整套收银硬件成本从 6,888 元降到 1,999 元。</p>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <article class="case">
+          <div class="case-h">
+            <span class="case-no">02</span>
+            <h3>加盟商全生命周期：把纸质合同和线下转账搬上线</h3>
+            <span class="role">参与并负责产品建设</span>
+          </div>
+          <p class="sum">从录单到解约，中间隔着十几个省市的不同加盟政策、一堆纸质合同和线下转账凭证。真正的难点不是流程长，是每个环节的"事实"由谁说了算。</p>
+          <div class="kpis">
+            <span class="kpi">99% 线上签约</span>
+            <span class="kpi">8,000+ 加盟商</span>
+            <span class="kpi">解约退款自动计算</span>
+          </div>
+          <details>
+            <summary>展开全文</summary>
+            <div class="story">
+              <div>
+                <h4>背景与约束</h4>
+                <p>各区域加盟政策不同，合同条款要能按省市配置；签约要合法有效，还得分 H5、小程序、PC 三端；解约退款要算得清、经得起加盟商质询。</p>
+              </div>
+              <div>
+                <h4>关键决策</h4>
+                <ol>
+                  <li>合同模板配置化，系统按区域和政策自动生成，而不是法务逐份改。</li>
+                  <li>对接第三方电子签约平台做实名与签署，签署回调直接关联开店订单并归档，不做人工回填。</li>
+                  <li>解约退款以 POS 自动识别的「最后营业日」为结算节点，按合同金额、期限、实际使用天数计算未使用管理费 —— 结算依据来自系统事实，不来自双方口头约定。</li>
+                </ol>
+              </div>
+              <div>
+                <h4>结果</h4>
+                <p>集团 99% 以上合同签约转移到线上；筹备、续签、管理费、迁址、转让、服务工单成体系；服务评价从节点打分一路走到低分回访与专项复盘。</p>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <article class="case">
+          <div class="case-h">
+            <span class="case-no">03</span>
+            <h3>AI 智能工牌：让督导的录音变成可查的风险线索</h3>
+            <span class="role">独立规划 + 独立开发</span>
+          </div>
+          <p class="sum">设备厂商的平台只能看设备和下载录音，没人听完。而督导与店长的对话里，藏着巡检报告里永远不会写的东西。</p>
+          <div class="kpis">
+            <span class="kpi">4 张录音卡 · 多省区测试</span>
+            <span class="kpi">火山 ASR + DeepSeek</span>
+            <span class="kpi">前后端独立交付</span>
+          </div>
+          <details>
+            <summary>展开全文</summary>
+            <div class="story">
+              <div>
+                <h4>背景与约束</h4>
+                <p>平台没有分析能力，没有 ASR，也没有员工绑定。给定条件是：只能用设备的开放接口，录音 24 小时过期，查询跨度不得超过 31 天。</p>
+              </div>
+              <div>
+                <h4>关键决策</h4>
+                <ol>
+                  <li>ASR 横向比了火山引擎、飞书妙记、小米 MIMO，拿真实一线录音跑逐字稿与总结质量，最后选火山 —— 不看参数表，看谁在嘈杂门店里能听清。</li>
+                  <li>总结和质检拆成两套提示词：一个负责复述谈了什么，一个负责判断有没有风险，避免一个提示词既当记录员又当裁判。</li>
+                  <li>提示词做配置化与版本管理，因为这类效果只能靠迭代，不能靠一次调试。</li>
+                  <li>产品没有研发团队，就用 Vibe Coding 自己把前后端、数据库和接口写完。</li>
+                </ol>
+              </div>
+              <div>
+                <h4>结果</h4>
+                <p>团队内部已交付可用工具，4 张录音卡在不同省区一线测试。真实录音里识别出人员不足、高峰期承接能力不足、经营压力、闭店意向等传统巡检报告难以体现的信号；下一步是把风险项通过飞书卡片推给管理者，形成筛选与整改闭环。</p>
+              </div>
+            </div>
+          </details>
+        </article>
+      </section>
+
+      <section id="notes">
+        <div class="sec-head">
+          <span class="sec-num">03</span>
+          <h2>三个判断</h2>
+          <span class="note">从上面这些系统里长出来的</span>
+        </div>
+        <div class="notes">
+          <div class="note-item">
+            <span class="n">01</span>
+            <div>
+              <h3>结算节点应该由系统事实决定，而不是由人约定</h3>
+              <p>解约退款最容易扯皮的地方，是"从哪天算"。合同到期日、申请日、最后一天营业，三个日期能算出三个结果。我们把 POS 识别的最后营业日作为唯一依据 —— 数据是系统产生的，双方都无法事后修改，争议自然消失。</p>
+            </div>
+          </div>
+          <div class="note-item">
+            <span class="n">02</span>
+            <div>
+              <h3>配置化有边界：会变的配置，不会变的不配</h3>
+              <p>城市等级、评分权重、合同条款、券的面额与门槛，这些业务一年要改十几次，必须做成配置项；但订单状态机、资金流向、结算公式不该配 —— 它们一旦被改，系统就没有唯一真相了。判断标准很简单：这个规则变了，历史数据还需不需要按旧规则解释。</p>
+            </div>
+          </div>
+          <div class="note-item">
+            <span class="n">03</span>
+            <div>
+              <h3>收银硬件成本是产品决策，不只是采购决策</h3>
+              <p>单套硬件从 6,888 元降到 1,999 元，靠的不是砍价，是同时适配多个品牌、把打印机和收银机拆开选型、让门店可以只换坏的那一件。硬件一旦被单一供应商锁死，省下的钱会在后面几年以更高的价格还回去。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="track">
+        <div class="sec-head">
+          <span class="sec-num">04</span>
+          <h2>履历</h2>
+        </div>
+        <table class="track">
+          <tr>
+            <td class="when">2021.07 — 至今</td>
+            <td class="co">夸父炸串<span>餐饮连锁 · 总部</span></td>
+            <td class="role">B 端产品经理<br><span style="color:var(--sub);font-size:13px">数字化产品规划，覆盖收银、选址、加盟、会员、结算与运营；对接管理层与一级业务部门，与 CTO 共同规划研发资源，产研团队规模最高约 30 人。</span></td>
+          </tr>
+          <tr>
+            <td class="when">2019.07 — 2021.06</td>
+            <td class="co">钱包生活<span>餐饮 SaaS</span></td>
+            <td class="role">高级研发工程师（兼产品设计）<br><span style="color:var(--sub);font-size:13px">参与收银、商家、供应链 App 研发；独立承担会员增长系统的竞品分析、需求分析与原型设计。</span></td>
+          </tr>
+          <tr>
+            <td class="when">2017.06 — 2019.07</td>
+            <td class="co">上海闪店联<span>收银 POS</span></td>
+            <td class="role">Android 高级研发工程师<br><span style="color:var(--sub);font-size:13px">餐饮 POS 与商家 App 移动端研发，参与架构设计与组件化改造。</span></td>
+          </tr>
+          <tr>
+            <td class="when">2016.02 — 2017.06</td>
+            <td class="co">上海靖盈物联网<span>快消 SaaS</span></td>
+            <td class="role">Android 研发工程师<br><span style="color:var(--sub);font-size:13px">快消 CRM 车销、访销业务移动端研发，参与地图路线规划能力集成。</span></td>
+          </tr>
+        </table>
+      </section>
+
+      <footer id="contact">
+        <p class="contact-h">在看连锁餐饮、加盟体系或 B 端 SaaS 的机会。<span>上海 · 随时可聊</span></p>
+        <div class="contact-rows">
+          <div class="crow">
+            <span class="k">邮箱</span>
+            <a class="v" href="mailto:zhangqing771@gmail.com">zhangqing771@gmail.com</a>
+            <button class="copy" data-copy="zhangqing771@gmail.com">复制</button>
+          </div>
+          <div class="crow">
+            <span class="k">电话</span>
+            <a class="v" href="tel:18621073521">186 2107 3521</a>
+            <button class="copy" data-copy="18621073521">复制</button>
+          </div>
+          <div class="crow">
+            <span class="k">简历</span>
+            <span class="vgroup">
+              <a class="v" href="./张庆_高级B端产品经理_完整版_3页.pdf" download>完整版 PDF（3 页）</a>
+              <a class="v" href="./张庆_高级B端产品经理_精简版_2页.pdf" download style="font-size:13px;color:var(--sub)">精简版（2 页）</a>
+            </span>
+          </div>
+        </div>
+        <div class="colophon">
+          <span>张庆 · 高级 B 端产品经理 · 上海</span>
+          <span>本页与 PDF 简历同源，数据一致</span>
+        </div>
+      </footer>
+
+    </main>
+
+    <aside class="rail" aria-label="页内导航">
+      <div class="t">目录</div>
+      <a href="#map">01 能力地图</a>
+      <a href="#cases">02 三个案例</a>
+      <a href="#notes">03 三个判断</a>
+      <a href="#track">04 履历</a>
+      <a href="#contact">联系</a>
+    </aside>
+
+  </div>
+</div>
+
+<script>
+  (function(){
+    var links = [].slice.call(document.querySelectorAll('.rail a, .mnav a'));
+    var secs = [].slice.call(document.querySelectorAll('section[id], footer[id]'));
+    function setActive(id){
+      links.forEach(function(l){ l.classList.toggle('active', l.getAttribute('href') === '#' + id); });
+      var on = links.filter(function(l){ return l.classList.contains('active'); })[0];
+      var bar = on && on.closest('.mnav');
+      if (bar) { bar.scrollTo({ left: on.offsetLeft - 40, behavior: 'smooth' }); }
+    }
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ if (e.isIntersecting) setActive(e.target.id); });
+      }, { rootMargin: '-25% 0px -60% 0px', threshold: 0 });
+      secs.forEach(function(s){ io.observe(s); });
+    }
+
+    document.querySelectorAll('.copy').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var v = btn.getAttribute('data-copy');
+        var done = function(){ btn.textContent = '已复制'; setTimeout(function(){ btn.textContent = '复制'; }, 1600); };
+        if (navigator.clipboard) { navigator.clipboard.writeText(v).then(done, done); }
+        else { var t = document.createElement('textarea'); t.value = v; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); done(); }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
